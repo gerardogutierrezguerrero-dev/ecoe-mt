@@ -2,7 +2,6 @@
    Plantilla: sync.py inserta el bloque de ECOE-MT de Estudiotron/assets/js/app.js en la marca BLOQUE_MT. */
 (() => {
   const app = document.getElementById("app");
-  const ESTUDIOTRON = "https://github.com/gerardogutierrezguerrero-dev/estudiotron";
 
   document.querySelector(".brand-ico").innerHTML = Icon.svg("target");
 
@@ -42,8 +41,6 @@
   const cardCaso = c => `<a class="card" href="#/ecoe/caso/${c.id}">
       ${Icon.tile("patient")}<h3>${c.titulo}</h3><p class="muted small">${c.resumen}</p>
       <span class="chip">${tituloSistema(c.sistema)}</span><span class="chip">${c.dificultad}</span>${bestChip("caso." + c.id)}</a>`;
-  const pie = `<p class="foot-src">Contenido tomado de <a href="${ESTUDIOTRON}" target="_blank" rel="noopener">Estudiotron</a>, la plataforma completa
-    (sistemas, síndromes, exámenes diferenciales y casos).</p>`;
 
   /* ---------- ECOE de Media Trayectoria ---------- */
   const itemChip = id => `<span class="item-chip d-${id[0]}" title="${(ECOE.mt.dominios.find(d => d.id === id[0])?.items.find(i => i.id === id) || {}).t || ""}">${id}</span>`;
@@ -153,7 +150,7 @@
     app.innerHTML = `<div class="hero"><h1 class="h-ico">${Icon.svg("target")} ECOE de Media Trayectoria</h1>
         <p class="muted">Logística, higiene de manos, la rúbrica de 20 ítems en el orden en que se hace y estaciones de práctica
         calificadas con esa rúbrica.</p></div>
-      ${mediaTrayectoria()}${pie}`;
+      ${mediaTrayectoria()}`;
     wireLavado();
   }
 
@@ -167,7 +164,7 @@
       <p>${s.intro}</p>${C.toc(titulos)}
       <section class="section" id="mapa-mental"><h2>Mapa mental</h2>${C.mapa(s.mapa)}</section>
       ${s.secciones.map(C.seccion).join("")}
-      <section class="section" id="examen-rapido"><h2>Examen rápido</h2><div id="quiz"></div></section>${pie}`;
+      <section class="section" id="examen-rapido"><h2>Examen rápido</h2><div id="quiz"></div></section>`;
     Q.mount(document.getElementById("quiz"), "sis-" + id, s.quiz, "Examen rápido · " + s.titulo);
   }
 
