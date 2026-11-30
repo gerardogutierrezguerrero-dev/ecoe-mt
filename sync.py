@@ -49,6 +49,23 @@ def main():
     for rel in casos:
         copiar(rel)
 
+    # 3b. Síndromes verdaderos (esSindrome) y validación: cada caso de estación debe
+    #     ligarse (sxClave) al menos a uno.
+    sx = {}
+    for p in sorted((SRC / "content/sindromes").glob("*.js")):
+        for bloque in leer(p).split('ECOE.register("sindromes"')[1:]:
+            if re.search(r"^\s*esSindrome:\s*true", bloque, re.M):
+                sid = re.search(r'^\s*id:\s*"([^"]+)"', bloque, re.M).group(1)
+                sx[sid] = re.search(r'^\s*titulo:\s*"([^"]+)"', bloque, re.M).group(1)
+    for rel in casos:
+        m = re.search(r"^\s*sxClave:\s*\[([^\]]*)\]", leer(SRC / rel), re.M)
+        ids = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+        assert ids and all(i in sx for i in ids), f"{rel}: sxClave vacío o con un síndrome que no es verdadero: {ids}"
+    filas_sx = ",\n".join(f'  "{k}": "{v}"' for k, v in sx.items())
+    escribir(AQUI / "content/sindromes-info.js",
+             "/* Generado por sync.py: títulos de los síndromes verdaderos de «Por síndrome». */\n"
+             f"ECOE.sindromesInfo = {{\n{filas_sx},\n}};\n")
+
     # 4. Nombre y orden (cefalocaudal) de cada sistema, para las tarjetas
     info = []
     for p in sorted((SRC / "content/sistemas").glob("*.js")):
@@ -77,7 +94,7 @@ def main():
     html = leer(AQUI / "tools/index.template.html").replace("<!--@CASOS@-->", scripts)
     escribir(AQUI / "index.html", html)
 
-    print(f"Listo: {len(casos)} casos de estación, {len(info)} sistemas.")
+    print(f"Listo: {len(casos)} casos de estación, {len(info)} sistemas, {len(sx)} síndromes verdaderos.")
 
 
 if __name__ == "__main__":
